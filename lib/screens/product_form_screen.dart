@@ -50,8 +50,11 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
 
   void _handleSave() async {
     if (_formKey.currentState!.validate()) {
-      final productProvider = Provider.of<ProductProvider>(context, listen: false);
-      
+      final productProvider = Provider.of<ProductProvider>(
+        context,
+        listen: false,
+      );
+
       final product = Product(
         id: isEditing ? widget.product!.id : 0,
         sku: _skuController.text.trim(),
@@ -62,7 +65,10 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
 
       bool success;
       if (isEditing) {
-        success = await productProvider.updateProduct(widget.product!.id, product);
+        success = await productProvider.updateProduct(
+          widget.product!.id,
+          product,
+        );
       } else {
         success = await productProvider.addProduct(product);
       }
@@ -70,13 +76,15 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       if (mounted) {
         if (success) {
           AppHelpers.showSnackBar(
-            context, 
-            isEditing ? 'Product updated successfully' : 'Product created successfully'
+            context,
+            isEditing
+                ? 'Product updated successfully'
+                : 'Product created successfully',
           );
           Navigator.of(context).pop();
         } else {
           AppHelpers.showSnackBar(
-            context, 
+            context,
             productProvider.errorMessage,
             isError: true,
           );
@@ -124,7 +132,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        isEditing 
+                        isEditing
                             ? 'Update product information below'
                             : 'Fill in the details to add a new product',
                         style: const TextStyle(
@@ -137,9 +145,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 24),
-              
+
               // SKU Field
               CustomTextFormField(
                 label: 'Product SKU',
@@ -162,9 +170,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   return null;
                 },
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // Product Name Field
               CustomTextFormField(
                 label: 'Product Name',
@@ -181,9 +189,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   return null;
                 },
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // Stock and Price Row
               Row(
                 children: [
@@ -194,9 +202,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                       controller: _stockController,
                       keyboardType: TextInputType.number,
                       prefixIcon: const Icon(Icons.inventory),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Please enter stock quantity';
@@ -215,10 +221,14 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                       label: 'Price (Rp)',
                       hintText: '0',
                       controller: _priceController,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       prefixIcon: const Icon(Icons.attach_money),
                       inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'^\d+\.?\d{0,2}'),
+                        ),
                       ],
                       validator: (value) {
                         if (value == null || value.isEmpty) {
@@ -234,9 +244,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   ),
                 ],
               ),
-              
+
               const SizedBox(height: 32),
-              
+
               // Action Buttons
               Column(
                 children: [
@@ -255,9 +265,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                       );
                     },
                   ),
-                  
+
                   const SizedBox(height: 12),
-                  
+
                   CustomButton(
                     text: 'Cancel',
                     onPressed: () => Navigator.of(context).pop(),
@@ -265,16 +275,13 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                     textColor: Colors.black87,
                     width: double.infinity,
                     height: 48,
-                    icon: const Icon(
-                      Icons.cancel,
-                      size: 20,
-                    ),
+                    icon: const Icon(Icons.cancel, size: 20),
                   ),
                 ],
               ),
-              
+
               const SizedBox(height: 24),
-              
+
               // Helper Text
               Container(
                 padding: const EdgeInsets.all(12),
@@ -285,19 +292,12 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                 ),
                 child: const Row(
                   children: [
-                    Icon(
-                      Icons.info_outline,
-                      color: Colors.amber,
-                      size: 20,
-                    ),
+                    Icon(Icons.info_outline, color: Colors.amber, size: 20),
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'SKU must be unique for each product. Stock and price can be updated later.',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.amber,
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.amber),
                       ),
                     ),
                   ],

@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _handleRegister() async {
     if (_formKey.currentState!.validate()) {
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
-      
+
       await authProvider.register(
         name: _nameController.text.trim(),
         email: _emailController.text.trim(),
@@ -48,7 +48,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
             MaterialPageRoute(builder: (context) => const ProductListScreen()),
           );
         } else if (authProvider.errorMessage.isNotEmpty) {
-          AppHelpers.showSnackBar(context, authProvider.errorMessage, isError: true);
+          AppHelpers.showSnackBar(
+            context,
+            authProvider.errorMessage,
+            isError: true,
+          );
         }
       }
     }
@@ -84,17 +88,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     SizedBox(height: 8),
                     Text(
                       'Join StokQ to manage your inventory',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFF666666),
-                      ),
+                      style: TextStyle(fontSize: 16, color: Color(0xFF666666)),
                     ),
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 40),
-              
+
               // Register Form
               Form(
                 key: _formKey,
@@ -115,9 +116,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    
+
                     const SizedBox(height: 20),
-                    
+
                     CustomTextFormField(
                       label: 'Email',
                       hintText: 'Enter your email',
@@ -134,9 +135,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    
+
                     const SizedBox(height: 20),
-                    
+
                     CustomTextFormField(
                       label: 'Password',
                       hintText: 'Enter your password',
@@ -145,7 +146,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: const Icon(Icons.lock_outlined),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                          _obscurePassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
                         ),
                         onPressed: () {
                           setState(() {
@@ -163,9 +166,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    
+
                     const SizedBox(height: 20),
-                    
+
                     CustomTextFormField(
                       label: 'Confirm Password',
                       hintText: 'Confirm your password',
@@ -174,7 +177,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: const Icon(Icons.lock_outlined),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscureConfirmPassword ? Icons.visibility : Icons.visibility_off,
+                          _obscureConfirmPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
                         ),
                         onPressed: () {
                           setState(() {
@@ -192,9 +197,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    
+
                     const SizedBox(height: 32),
-                    
+
                     // Register Button
                     Consumer<AuthProvider>(
                       builder: (context, authProvider, child) {
@@ -210,19 +215,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 24),
-              
+
               // Login Link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
                     'Already have an account? ',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF666666),
-                    ),
+                    style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
                   ),
                   GestureDetector(
                     onTap: () {

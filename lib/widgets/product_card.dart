@@ -23,13 +23,11 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLowStock = product.stock <= 5;
-    
+
     return Card(
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -43,7 +41,10 @@ class ProductCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF1976D2).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(4),
@@ -89,7 +90,11 @@ class ProductCard extends StatelessWidget {
                         value: 'stock_in',
                         child: Row(
                           children: [
-                            Icon(Icons.add_circle, size: 18, color: Colors.green),
+                            Icon(
+                              Icons.add_circle,
+                              size: 18,
+                              color: Colors.green,
+                            ),
                             SizedBox(width: 8),
                             Text('Stock In'),
                           ],
@@ -99,7 +104,11 @@ class ProductCard extends StatelessWidget {
                         value: 'stock_out',
                         child: Row(
                           children: [
-                            Icon(Icons.remove_circle, size: 18, color: Colors.orange),
+                            Icon(
+                              Icons.remove_circle,
+                              size: 18,
+                              color: Colors.orange,
+                            ),
                             SizedBox(width: 8),
                             Text('Stock Out'),
                           ],
@@ -121,7 +130,7 @@ class ProductCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              
+
               // Product name
               Text(
                 product.name,
@@ -134,7 +143,7 @@ class ProductCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 8),
-              
+
               // Price
               Text(
                 AppHelpers.formatCurrency(product.price),
@@ -145,14 +154,19 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              
+
               // Stock info
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
-                      color: isLowStock ? Colors.red.withOpacity(0.1) : Colors.green.withOpacity(0.1),
+                      color: isLowStock
+                          ? Colors.red.withOpacity(0.1)
+                          : Colors.green.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
@@ -178,7 +192,10 @@ class ProductCard extends StatelessWidget {
                   if (isLowStock) ...[
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.orange.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
@@ -195,7 +212,7 @@ class ProductCard extends StatelessWidget {
                   ],
                 ],
               ),
-              
+
               // Quick action buttons
               const SizedBox(height: 12),
               Row(

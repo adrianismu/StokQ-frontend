@@ -33,9 +33,14 @@ class _ProductListScreenState extends State<ProductListScreen> {
     super.dispose();
   }
 
-  void _showStockDialog(BuildContext context, int productId, String productName, bool isStockIn) {
-    final _quantityController = TextEditingController();
-    
+  void _showStockDialog(
+    BuildContext context,
+    int productId,
+    String productName,
+    bool isStockIn,
+  ) {
+    final quantityController = TextEditingController();
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -47,7 +52,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
             Text('Product: $productName'),
             const SizedBox(height: 16),
             TextField(
-              controller: _quantityController,
+              controller: quantityController,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
                 labelText: 'Quantity',
@@ -63,28 +68,31 @@ class _ProductListScreenState extends State<ProductListScreen> {
           ),
           ElevatedButton(
             onPressed: () async {
-              final quantity = int.tryParse(_quantityController.text);
+              final quantity = int.tryParse(quantityController.text);
               if (quantity != null && quantity > 0) {
                 Navigator.of(context).pop();
-                
-                final productProvider = Provider.of<ProductProvider>(context, listen: false);
+
+                final productProvider = Provider.of<ProductProvider>(
+                  context,
+                  listen: false,
+                );
                 bool success;
-                
+
                 if (isStockIn) {
                   success = await productProvider.stockIn(productId, quantity);
                 } else {
                   success = await productProvider.stockOut(productId, quantity);
                 }
-                
+
                 if (mounted) {
                   if (success) {
                     AppHelpers.showSnackBar(
-                      context, 
-                      '${isStockIn ? 'Added' : 'Reduced'} $quantity items successfully'
+                      context,
+                      '${isStockIn ? 'Added' : 'Reduced'} $quantity items successfully',
                     );
                   } else {
                     AppHelpers.showSnackBar(
-                      context, 
+                      context,
                       productProvider.errorMessage,
                       isError: true,
                     );
@@ -99,7 +107,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
     );
   }
 
-  void _showDeleteDialog(BuildContext context, int productId, String productName) {
+  void _showDeleteDialog(
+    BuildContext context,
+    int productId,
+    String productName,
+  ) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -113,16 +125,22 @@ class _ProductListScreenState extends State<ProductListScreen> {
           ElevatedButton(
             onPressed: () async {
               Navigator.of(context).pop();
-              
-              final productProvider = Provider.of<ProductProvider>(context, listen: false);
+
+              final productProvider = Provider.of<ProductProvider>(
+                context,
+                listen: false,
+              );
               final success = await productProvider.deleteProduct(productId);
-              
+
               if (mounted) {
                 if (success) {
-                  AppHelpers.showSnackBar(context, 'Product deleted successfully');
+                  AppHelpers.showSnackBar(
+                    context,
+                    'Product deleted successfully',
+                  );
                 } else {
                   AppHelpers.showSnackBar(
-                    context, 
+                    context,
                     productProvider.errorMessage,
                     isError: true,
                   );
@@ -143,10 +161,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
       appBar: AppBar(
         title: const Text(
           AppConstants.appName,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: const Color(0xFF1976D2),
         elevation: 0,
@@ -154,18 +169,26 @@ class _ProductListScreenState extends State<ProductListScreen> {
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white),
             onPressed: () {
-              Provider.of<ProductProvider>(context, listen: false).fetchProducts();
+              Provider.of<ProductProvider>(
+                context,
+                listen: false,
+              ).fetchProducts();
             },
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert, color: Colors.white),
             onSelected: (value) async {
               if (value == 'logout') {
-                final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                final authProvider = Provider.of<AuthProvider>(
+                  context,
+                  listen: false,
+                );
                 await authProvider.logout();
                 if (mounted) {
                   Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (context) => const LoginScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const LoginScreen(),
+                    ),
                   );
                 }
               }
@@ -268,7 +291,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              AppHelpers.formatCurrency(productProvider.totalStockValue),
+                              AppHelpers.formatCurrency(
+                                productProvider.totalStockValue,
+                              ),
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
@@ -285,7 +310,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
               },
             ),
           ),
-          
+
           // Search Bar
           Padding(
             padding: const EdgeInsets.all(16),
@@ -316,15 +341,14 @@ class _ProductListScreenState extends State<ProductListScreen> {
               ),
             ),
           ),
-          
+
           // Product List
           Expanded(
             child: Consumer<ProductProvider>(
               builder: (context, productProvider, child) {
-                if (productProvider.isLoading && productProvider.products.isEmpty) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                if (productProvider.isLoading &&
+                    productProvider.products.isEmpty) {
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 if (productProvider.state == ProductState.error) {
@@ -369,8 +393,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          _searchQuery.isEmpty 
-                              ? 'No products found.\nAdd your first product!' 
+                          _searchQuery.isEmpty
+                              ? 'No products found.\nAdd your first product!'
                               : 'No products match your search.',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -393,13 +417,25 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       onEdit: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (context) => ProductFormScreen(product: product),
+                            builder: (context) =>
+                                ProductFormScreen(product: product),
                           ),
                         );
                       },
-                      onDelete: () => _showDeleteDialog(context, product.id, product.name),
-                      onStockIn: () => _showStockDialog(context, product.id, product.name, true),
-                      onStockOut: () => _showStockDialog(context, product.id, product.name, false),
+                      onDelete: () =>
+                          _showDeleteDialog(context, product.id, product.name),
+                      onStockIn: () => _showStockDialog(
+                        context,
+                        product.id,
+                        product.name,
+                        true,
+                      ),
+                      onStockOut: () => _showStockDialog(
+                        context,
+                        product.id,
+                        product.name,
+                        false,
+                      ),
                     );
                   },
                 );
@@ -411,9 +447,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const ProductFormScreen(),
-            ),
+            MaterialPageRoute(builder: (context) => const ProductFormScreen()),
           );
         },
         backgroundColor: const Color(0xFF1976D2),
