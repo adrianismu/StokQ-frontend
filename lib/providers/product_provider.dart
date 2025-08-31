@@ -7,7 +7,7 @@ enum ProductState { initial, loading, loaded, error }
 
 class ProductProvider with ChangeNotifier {
   final ApiService _apiService = ApiService();
-  
+
   ProductState _state = ProductState.initial;
   List<Product> _products = [];
   Product? _selectedProduct;
@@ -21,12 +21,15 @@ class ProductProvider with ChangeNotifier {
   String get errorMessage => _errorMessage;
   bool get isLoading => _isLoading;
   int get totalProducts => _products.length;
-  
+
   // Get total stock value
   double get totalStockValue {
-    return _products.fold(0.0, (sum, product) => sum + (product.stock * product.price));
+    return _products.fold(
+      0.0,
+      (sum, product) => sum + (product.stock * product.price),
+    );
   }
-  
+
   // Get low stock products (stock <= 5)
   List<Product> get lowStockProducts {
     return _products.where((product) => product.stock <= 5).toList();
@@ -217,11 +220,11 @@ class ProductProvider with ChangeNotifier {
   // Search products by name or SKU
   List<Product> searchProducts(String query) {
     if (query.isEmpty) return _products;
-    
+
     final lowercaseQuery = query.toLowerCase();
     return _products.where((product) {
       return product.name.toLowerCase().contains(lowercaseQuery) ||
-             product.sku.toLowerCase().contains(lowercaseQuery);
+          product.sku.toLowerCase().contains(lowercaseQuery);
     }).toList();
   }
 
@@ -272,7 +275,9 @@ class ProductProvider with ChangeNotifier {
   void _clearError() {
     _errorMessage = '';
     if (_state == ProductState.error) {
-      _state = _products.isNotEmpty ? ProductState.loaded : ProductState.initial;
+      _state = _products.isNotEmpty
+          ? ProductState.loaded
+          : ProductState.initial;
     }
   }
 
