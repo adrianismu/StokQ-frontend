@@ -42,22 +42,17 @@ class Product {
   }
 
   Map<String, dynamic> toCreateJson() {
-    return {
-      'sku': sku,
-      'name': name,
-      'stock': stock,
-      'price': price,
-    };
+    return {'sku': sku, 'name': name, 'stock': stock, 'price': price};
   }
 
   Map<String, dynamic> toUpdateJson() {
     final Map<String, dynamic> data = {};
-    
+
     if (sku.isNotEmpty) data['sku'] = sku;
     if (name.isNotEmpty) data['name'] = name;
     if (stock >= 0) data['stock'] = stock;
     if (price > 0) data['price'] = price;
-    
+
     return data;
   }
 
