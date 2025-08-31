@@ -9,7 +9,7 @@ enum AuthState { initial, loading, authenticated, unauthenticated, error }
 
 class AuthProvider with ChangeNotifier {
   final ApiService _apiService = ApiService();
-  
+
   AuthState _state = AuthState.initial;
   User? _user;
   String _errorMessage = '';
@@ -32,7 +32,7 @@ class AuthProvider with ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final isLoggedIn = prefs.getBool(AppConstants.isLoggedInKey) ?? false;
       final token = prefs.getString(AppConstants.tokenKey);
-      
+
       if (isLoggedIn && token != null && token.isNotEmpty) {
         // Try to get user data from storage
         final userData = prefs.getString(AppConstants.userKey);
@@ -86,18 +86,12 @@ class AuthProvider with ChangeNotifier {
   }
 
   // Login user
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     _setLoading(true);
     _clearError();
 
     try {
-      final request = LoginRequest(
-        email: email,
-        password: password,
-      );
+      final request = LoginRequest(email: email, password: password);
 
       final response = await _apiService.login(request);
 
@@ -122,7 +116,7 @@ class AuthProvider with ChangeNotifier {
       await prefs.remove(AppConstants.tokenKey);
       await prefs.remove(AppConstants.userKey);
       await prefs.setBool(AppConstants.isLoggedInKey, false);
-      
+
       _user = null;
       _state = AuthState.unauthenticated;
       _clearError();
@@ -174,7 +168,9 @@ class AuthProvider with ChangeNotifier {
   void _clearError() {
     _errorMessage = '';
     if (_state == AuthState.error) {
-      _state = _user != null ? AuthState.authenticated : AuthState.unauthenticated;
+      _state = _user != null
+          ? AuthState.authenticated
+          : AuthState.unauthenticated;
     }
   }
 
