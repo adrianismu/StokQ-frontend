@@ -3,11 +3,7 @@ class User {
   final String name;
   final String email;
 
-  User({
-    required this.id,
-    required this.name,
-    required this.email,
-  });
+  User({required this.id, required this.name, required this.email});
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
@@ -18,18 +14,10 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-    };
+    return {'id': id, 'name': name, 'email': email};
   }
 
-  User copyWith({
-    int? id,
-    String? name,
-    String? email,
-  }) {
+  User copyWith({int? id, String? name, String? email}) {
     return User(
       id: id ?? this.id,
       name: name ?? this.name,
